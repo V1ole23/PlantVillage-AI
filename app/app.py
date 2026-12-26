@@ -10,9 +10,7 @@ from PIL import Image
 from tensorflow.keras.models import load_model
 
 
-# ============================================================
 # 1. KONFIGURASI APLIKASI
-# ============================================================
 
 st.set_page_config(
     page_title="Plant Leaf Disease Classification Using Deep Learning",
@@ -27,6 +25,7 @@ RESULT_DIR = PROJECT_ROOT / "results"
 METRICS_DIR = RESULT_DIR / "metrics"
 PLOTS_DIR = RESULT_DIR / "plots"
 IMAGE_DIR = PROJECT_ROOT / "PlantVillage" / "raw" / "color"
+CLASS_FILE = PROJECT_ROOT / "PlantVillage" / "splits" / "color_train.txt"
 
 MODEL_PATHS = {
     "Custom CNN": MODEL_DIR / "custom_cnn_best.keras",
@@ -166,15 +165,40 @@ def model_cards():
              "MobileNetV2 pretrained sebagai feature extractor.")
 
 
-# ============================================================
 # 3. FUNGSI DATA, METRIK, DAN PREDIKSI
-# ============================================================
+
 
 @st.cache_data
 def get_class_names():
-    if not IMAGE_DIR.exists():
+    """
+    Mengambil daftar kelas dari file color_train.txt.
+    Tidak membutuhkan folder PlantVillage/raw/color.
+    """
+
+    if not CLASS_FILE.exists():
         return []
-    return sorted(f.name for f in IMAGE_DIR.iterdir() if f.is_dir())
+
+    class_names = set()
+
+    try:
+        with open(CLASS_FILE, "r", encoding="utf-8") as file:
+            for line in file:
+                relative_path = line.strip()
+
+                if not relative_path:
+                    continue
+
+                class_name = Path(relative_path).parent.name
+
+                if class_name:
+                    class_names.add(class_name)
+
+        return sorted(class_names)
+
+    except Exception as e:
+        st.error(f"Gagal membaca daftar kelas: {e}")
+        return []
+
 
 
 @st.cache_data
@@ -259,9 +283,7 @@ with st.sidebar:
     )
 
 
-# ============================================================
 # 7. HALAMAN DASHBOARD
-# ============================================================
 
 if page == "Dashboard":
 
@@ -308,9 +330,7 @@ if page == "Dashboard":
     )
 
 
-# ============================================================
 # 8. HALAMAN DISEASE CLASSIFICATION
-# ============================================================
 
 elif page == "Disease Classification":
 
@@ -384,9 +404,7 @@ elif page == "Disease Classification":
                 show_table(top_df, {"Confidence": "{:.2f}%"})
 
 
-# ============================================================
 # 9. HALAMAN MODEL COMPARISON
-# ============================================================
 
 elif page == "Model Comparison":
 
@@ -532,9 +550,7 @@ elif page == "About Me":
     )
 
 
-# ============================================================
 # 12. FOOTER
-# ============================================================
 
 st.markdown(
     '<div class="footer">Plant Leaf Disease Classification Using Deep Learning @2026 · Developed by Muhammad Qhoirul<br>'
