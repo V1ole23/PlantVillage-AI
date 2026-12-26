@@ -487,7 +487,7 @@ UAP/
 ### 1. Clone Repository
 
 ```bash
-git clone <URL_REPOSITORY_GITHUB>
+git clone https://github.com/V1ole23/PlantVillage-AI.git
 ```
 
 Masuk ke direktori proyek:
