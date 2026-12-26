@@ -1,0 +1,2 @@
+model,accuracy,precision_weighted,recall_weighted,f1_weighted
+MobileNetV2,0.9619945839947708,0.9625376964842249,0.9619945839947708,0.9616667060142333

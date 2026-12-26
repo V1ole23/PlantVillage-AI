@@ -1,0 +1,2 @@
+model,accuracy,precision_weighted,recall_weighted,f1_weighted
+Custom CNN,0.907274255299281,0.9138161187370488,0.907274255299281,0.9055214521861322
