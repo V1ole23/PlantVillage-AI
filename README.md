@@ -57,6 +57,8 @@ Pengguna dapat mencoba fitur klasifikasi penyakit daun, membandingkan performa m
 
 Dataset yang digunakan adalah **PlantVillage**, yaitu dataset citra daun tanaman yang digunakan untuk penelitian klasifikasi penyakit tanaman.
 
+Sumber : https://huggingface.co/datasets/mohanty/PlantVillage
+
 | Informasi              |           Detail |
 | ---------------------- | ---------------: |
 | Nama Dataset           |     PlantVillage |
